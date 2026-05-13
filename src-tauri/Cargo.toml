@@ -1,0 +1,22 @@
+[package]
+name = "ezclock"
+version = "0.1.0"
+description = "A macOS menu bar app for timezone comparison"
+authors = ["Mendy"]
+edition = "2021"
+
+[lib]
+name = "ezclock_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "macos-private-api"] }
+tauri-plugin-opener = "2"
+tauri-plugin-positioner = { version = "2", features = ["tray-icon"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", features = ["serde"] }
+chrono-tz = "0.10"
